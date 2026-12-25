@@ -101,7 +101,7 @@ struct IncludeGraphData {
    * to a name in another file uid B
    * A name could be:
    *  - A macro
-   *  - A variable declration
+   *  - A variable declaration
    *  - A type declaration
    *  - A redeclaration of a named declaration
    */

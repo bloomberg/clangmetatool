@@ -6,7 +6,7 @@ namespace clangmetatool {
 
 namespace {
 
-// Returns a range of edges starts with given source file uid
+// Returns a range of edges starting with the given source file uid
 inline std::pair<types::FileGraph::const_iterator,
                  types::FileGraph::const_iterator>
 edgeRangeStartsWith(const collectors::IncludeGraphData *data,
@@ -26,7 +26,7 @@ edgeRangeStartsWith(const collectors::IncludeGraphData *data,
 
 // Given the current state of traversal through 'knownEdges' and
 // 'visitedNodes', verify if 'from' requires 'to'. A requires B if the edge
-// {A, B} adds new declrations or references from B to A, or A
+// {A, B} adds new declarations or references from B to A, or A
 // 'sees new information' through this edge.
 //
 // This function depends on the current view of the graph to check an edge
@@ -137,15 +137,15 @@ std::set<types::FileUID> IncludeGraphDependencies::liveDependencies(
 }
 
 /*
- * Traverse the include graph for `forNode` start from `rootNode` to all
- * accessible node using BFS and update given DirectDependenciesMap.
+ * Traverse the include graph for `forNode` starting from `rootNode` to all
+ * accessible nodes using BFS and update given DirectDependenciesMap.
  *
  * For any node that `usage_reference_count[{rootNode, toNode}] > 0`, add a
  * record
- * `{toNode: [rootNode]}` to depsMap, means that `forNode` needs to access
+ * `{toNode: [rootNode]}` to depsMap, meaning that `forNode` needs to access
  * resource defined in `toNode` through `rootNode`
  *
- * Include graph should looks like:
+ * Include graph should look like:
  * forNode -> rootNode ... -> toNode
  */
 void traverseFor(const types::FileUID &forNode, const types::FileUID &rootNode,
