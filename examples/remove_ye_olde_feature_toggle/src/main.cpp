@@ -120,7 +120,7 @@ public:
           ye_call{call, feature_id, ye_deterministic_val(feature_id)});
     }
 
-    // slightly ugly bit because we have a single Replacments object per file
+    // slightly ugly bit because we have a single Replacements object per file
     auto replacements_emp = replacementsMap.emplace(
         sm.getFileEntryForID(sm.getMainFileID())->getName(),
         clang::tooling::Replacements());
